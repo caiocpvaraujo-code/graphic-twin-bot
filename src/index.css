@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Bebas+Neue&family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Bebas+Neue&family=Permanent+Marker&family=Instrument+Serif:ital@0;1&family=Archivo:ital,wdth,wght@0,62..125,300..800;1,62..125,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -144,3 +144,78 @@
   transform: scale(1.04);
   filter: saturate(1.05) brightness(1.02);
 }
+
+/* ============ Tema "manuscrito": páginas de redação ============
+   Papel, tinta e a caneta vermelha de quem revisa. Ativado por html.paper
+   (ver ThemeByRoute em App.tsx), para não mexer nas páginas de design e vídeo. */
+html.paper {
+  --background: 42 28% 93%;
+  --foreground: 30 14% 8%;
+  --card: 40 22% 89%;
+  --card-foreground: 30 14% 8%;
+  --popover: 42 28% 93%;
+  --popover-foreground: 30 14% 8%;
+  --primary: 6 76% 45%;
+  --primary-foreground: 42 30% 96%;
+  --secondary: 40 20% 87%;
+  --secondary-foreground: 30 14% 8%;
+  --muted: 40 18% 86%;
+  --muted-foreground: 30 6% 36%;
+  --accent: 6 76% 37%;
+  --accent-foreground: 42 30% 96%;
+  --border: 30 14% 8% / 0.16;
+  --input: 30 14% 8% / 0.2;
+  --ring: 6 76% 45%;
+  --cream: 30 14% 8%;
+  --warm: 30 8% 22%;
+  --terra: 6 76% 45%;
+  --amber: 6 76% 45%;
+  --gold: 6 76% 45%;
+  --bg2: 40 22% 89%;
+  --bg3: 40 16% 83%;
+  --ink: 30 14% 8%;
+  --pen: 6 76% 45%;
+}
+html.paper body {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  background-color: hsl(var(--background));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.paper ::selection { background: hsl(var(--pen)); color: hsl(var(--primary-foreground)); }
+html.paper .progress-bar { background: hsl(var(--pen)); }
+
+/* Largura condensada da Archivo para rótulos de ficha */
+.wdth-cond { font-variation-settings: "wdth" 72; }
+.wdth-wide { font-variation-settings: "wdth" 118; }
+
+/* Risco de caneta: sublinhado irregular desenhado à mão */
+.pen-underline {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 60 3, 120 12, 180 6 S 260 4, 298 8' fill='none' stroke='%23C9301D' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 0.32em;
+  background-position: 0 96%;
+  padding-bottom: 0.06em;
+}
+/* Rasura: palavra riscada pelo revisor */
+.pen-strike { position: relative; display: inline-block; color: hsl(var(--muted-foreground)); }
+.pen-strike::after {
+  content: ""; position: absolute; left: -4%; right: -4%; top: 52%; height: 0.11em;
+  background: hsl(var(--pen)); transform: rotate(-3deg); border-radius: 2px;
+}
+.pen-circle { position: relative; }
+.pen-circle::before {
+  content: ""; position: absolute; inset: -0.18em -0.35em; border: 2.5px solid hsl(var(--pen));
+  border-radius: 50% 46% 52% 48% / 55% 50% 48% 45%; transform: rotate(-2deg); pointer-events: none;
+}
+html.paper .nova-logo { filter: brightness(0); }
+
+/* Fita adesiva segurando foto ou peça no papel */
+.tape { position: relative; }
+.tape::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: hsla(45, 40%, 80%, 0.72); box-shadow: 0 1px 2px rgba(0,0,0,.08); z-index: 2;
+}
+.paper-shadow { box-shadow: 0 1px 1px rgba(30,20,10,.08), 0 10px 30px -12px rgba(30,20,10,.28); }

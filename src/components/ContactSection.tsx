@@ -1,56 +1,43 @@
 import FadeIn from "./FadeIn";
 
-const ContactSection = () => {
-  return (
-    <section id="contato" className="py-24 md:py-40 px-7 text-center relative overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background: "radial-gradient(ellipse 60% 80% at 50% 50%, hsla(var(--terra) / 0.07) 0%, transparent 65%)"
-        }} />
-      
-      <div className="relative">
-        <FadeIn>
-          <h2 className="font-display text-[clamp(4rem,12vw,13rem)] leading-[0.88] mb-9">
-            <span>Vamos</span><br />
-            <span className="text-outline">criar</span><br />
-            <span>juntos?</span>
-          </h2>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <p className="font-serif italic text-[1.3rem] text-warm max-w-[480px] mx-auto mb-16">Se você chegou até aqui, a gente já se conhece. Bora marcar o segundo encontro
-          antes que a concorrência flerte na minha DM.
-
-
-          </p>
-        </FadeIn>
-        <FadeIn delay={0.2}>
-          <div className="flex justify-center gap-5 flex-wrap">
-            <a href="mailto:caio-cpv.araujo@hotmail.com" className="bg-primary text-primary-foreground px-11 py-4 text-[0.75rem] tracking-[0.15em] uppercase inline-flex items-center gap-2.5 hover:bg-accent hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.97]">
-              
-              ✉ Enviar e-mail
-            </a>
-            <a
-              href="https://www.linkedin.com/in/caio-vin%C3%ADcios-de-ara%C3%BAjo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-border text-warm px-9 py-4 text-[0.75rem] tracking-[0.15em] uppercase hover:border-primary hover:text-foreground hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.97]">
-              
-              LinkedIn
-            </a>
-            <a
-              href="https://wa.me/5561982801908"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-border text-warm px-9 py-4 text-[0.75rem] tracking-[0.15em] uppercase hover:border-primary hover:text-foreground hover:-translate-y-0.5 transition-all duration-300 active:scale-[0.97]">WHATSAPP
-
-
-            </a>
-          </div>
-        </FadeIn>
+const ContactSection = () => (
+  <section id="contato" className="px-5 md:px-12 py-24 md:py-36 max-w-[1440px] mx-auto">
+    <FadeIn>
+      <p className="font-mono text-[0.72rem] text-primary mb-8">contato</p>
+      <h2 className="font-ed text-[clamp(3.2rem,9vw,9rem)] leading-[0.92] tracking-[-0.025em] max-w-[13ch]">
+        Esse portfólio foi nosso primeiro encontro.
+      </h2>
+      <p className="font-ed italic text-[clamp(1.5rem,2.6vw,2.2rem)] leading-[1.2] text-warm mt-8 max-w-[30ch]">
+        Vamos marcar o segundo antes que a concorrência flerte na minha DM.
+      </p>
+    </FadeIn>
+    <FadeIn delay={0.1}>
+      <div className="mt-14 flex flex-wrap gap-3 font-mono text-[0.76rem]">
+        <a
+          href="mailto:caio-cpv.araujo@hotmail.com"
+          className="bg-foreground text-background px-7 py-4 hover:bg-primary transition-colors"
+        >
+          caio-cpv.araujo@hotmail.com
+        </a>
+        <a
+          href="https://wa.me/5561982801908"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border border-foreground/70 px-7 py-4 hover:border-primary hover:text-primary transition-colors"
+        >
+          whatsapp ↗
+        </a>
+        <a
+          href="https://www.linkedin.com/in/caio-vin%C3%ADcios-de-ara%C3%BAjo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border border-foreground/70 px-7 py-4 hover:border-primary hover:text-primary transition-colors"
+        >
+          linkedin ↗
+        </a>
       </div>
-    </section>);
-
-};
+    </FadeIn>
+  </section>
+);
 
 export default ContactSection;

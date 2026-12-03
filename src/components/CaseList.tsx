@@ -2,48 +2,81 @@ import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 import { CASES } from "@/data/cases";
 
-/* Lista de trabalhos da home: o título de cada case já é a copy. */
+/* Índice de trabalhos. Cada case é uma página do caderno:
+   capa colada de um lado, título que já é a copy do outro, nota de revisão na margem. */
 const CaseList = () => (
-  <section id="trabalhos" className="px-7 md:px-[60px] py-24 max-w-[1300px] mx-auto scroll-mt-20">
+  <section id="trabalhos" className="px-5 md:px-12 pt-24 pb-10 max-w-[1440px] mx-auto scroll-mt-16">
     <FadeIn>
-      <div className="flex items-center gap-4 mb-6">
-        <p className="text-[0.65rem] tracking-[0.22em] uppercase text-primary flex items-center gap-2.5">
-          <span className="w-6 h-px bg-primary inline-block" />
-          Trabalhos
+      <header className="grid md:grid-cols-[1fr_auto] items-end gap-6 border-b border-foreground pb-5 mb-6">
+        <h2 className="font-ed text-[clamp(2.6rem,6vw,5.2rem)] leading-[0.95] tracking-[-0.02em]">
+          Trabalhos<span className="text-primary">.</span>
+        </h2>
+        <p className="font-mono text-[0.72rem] text-muted-foreground max-w-[380px]">
+          {CASES.length} cases. O que foi para a rua, o que ficou na gaveta e o que é exercício está escrito em cada um.
         </p>
-        <div className="flex-1 h-px bg-border" />
-      </div>
+      </header>
     </FadeIn>
-    <ol>
-      {CASES.map((c, i) => (
-        <FadeIn key={c.slug} delay={0.04 * i}>
-          <li className="border-b border-border">
-            <Link
-              to={c.external || `/trabalhos/${c.slug}`}
-              className="group grid grid-cols-[2.2rem_1fr] md:grid-cols-[3.5rem_1fr_260px_2rem] gap-x-4 items-baseline py-8 md:py-10"
-            >
-              <span className="font-serif italic text-[1.3rem] text-primary/30 group-hover:text-primary/70 transition-colors">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="font-serif text-[clamp(1.9rem,4.6vw,3.9rem)] leading-[1.05] text-cream group-hover:text-primary transition-colors duration-300">
-                {c.title}
-              </span>
-              <span className="col-start-2 md:col-start-3 mt-3 md:mt-0 text-[0.78rem] leading-[1.6] text-muted-foreground">
-                <span className="text-warm">{c.client}</span>
-                <br />
-                {c.kind}
-                <br />
-                <span className={c.label.includes("especulativo") || c.label.includes("escola") ? "text-amber" : ""}>
-                  {c.label}
-                </span>
-              </span>
-              <span className="hidden md:block text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all">
-                →
-              </span>
-            </Link>
+
+    <ol className="divide-y divide-border">
+      {CASES.map((c, i) => {
+        const flip = i % 2 === 1;
+        const spec = /especulativo|escola|faculdade|não produzido|autoral|estágio/i.test(c.label);
+        return (
+          <li key={c.slug}>
+            <FadeIn>
+              <Link
+                to={c.external || `/trabalhos/${c.slug}`}
+                className="group grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-7 py-12 md:py-16 items-center"
+              >
+                <div className={`md:col-span-5 relative ${flip ? "md:order-2 md:col-start-8" : ""}`}>
+                  <div
+                    className={`relative bg-[#fbf8f1] p-2.5 paper-shadow transition-transform duration-500 ease-out group-hover:rotate-0 ${
+                      flip ? "rotate-[1.4deg]" : "-rotate-[1.4deg]"
+                    }`}
+                  >
+                    <div className="overflow-hidden bg-bg3 aspect-[4/3]">
+                      <img
+                        src={c.cover.src}
+                        alt={c.cover.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                      />
+                    </div>
+                  </div>
+                  <p
+                    className={`absolute -bottom-7 ${flip ? "left-2" : "right-2"} font-pen text-[1.35rem] leading-none text-primary ${
+                      flip ? "-rotate-3" : "rotate-2"
+                    }`}
+                  >
+                    {c.note}
+                  </p>
+                </div>
+
+                <div className={`md:col-span-7 ${flip ? "md:order-1 md:col-start-1" : ""}`}>
+                  <p className="font-mono text-[0.72rem] text-muted-foreground mb-5 flex gap-4">
+                    <span className="text-foreground">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{c.client}</span>
+                  </p>
+                  <h3 className="font-ed text-[clamp(2.4rem,5.6vw,5.4rem)] leading-[0.98] tracking-[-0.02em] text-foreground group-hover:text-primary transition-colors duration-300 max-w-[14ch]">
+                    {c.title}
+                  </h3>
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.72rem]">
+                    <span className="text-warm">{c.kind}</span>
+                    <span
+                      className={`px-2 py-0.5 border ${
+                        spec ? "border-primary/60 text-primary" : "border-foreground/40 text-foreground"
+                      }`}
+                    >
+                      {c.label}
+                    </span>
+                    <span className="text-foreground group-hover:translate-x-1 transition-transform">ler o case →</span>
+                  </div>
+                </div>
+              </Link>
+            </FadeIn>
           </li>
-        </FadeIn>
-      ))}
+        );
+      })}
     </ol>
   </section>
 );

@@ -17,6 +17,10 @@ export default {
         display: ["Bebas Neue", "sans-serif"],
         serif: ["Cormorant Garamond", "serif"],
         body: ["Space Grotesk", "sans-serif"],
+        ed: ["Instrument Serif", "Georgia", "serif"],
+        grot: ["Archivo", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
+        pen: ["Caveat", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -59,6 +63,8 @@ export default {
         gold: "hsl(var(--gold))",
         bg2: "hsl(var(--bg2))",
         bg3: "hsl(var(--bg3))",
+        ink: "hsl(var(--ink, 30 14% 8%))",
+        pen: "hsl(var(--pen, 6 76% 45%))",
       },
       borderRadius: {
         lg: "var(--radius)",

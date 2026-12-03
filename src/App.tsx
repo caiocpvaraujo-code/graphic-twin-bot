@@ -15,6 +15,7 @@ import Caso from "./pages/Caso.tsx";
 import Titulos from "./pages/Titulos.tsx";
 import Nova from "./pages/Nova.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
+import ThemeByRoute from "./components/ThemeByRoute.tsx";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <ThemeByRoute />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/sobre" element={<Sobre />} />

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 
-/* O resto do repertório, como bônus de quem divide a mesa com o diretor de arte. */
+/* O resto do repertório: quem escreve sabendo o que o diretor de arte vai fazer com o texto. */
 const ITEMS = [
   { to: "/design", title: "Direção de arte", note: "Vivo, Vice-Governadoria do DF, Belavia" },
   { to: "/video", title: "Edição de vídeo", note: "70 peças em 53 dias na campanha da Dayse" },
@@ -10,26 +10,24 @@ const ITEMS = [
 ];
 
 const AlsoSection = () => (
-  <section className="px-7 md:px-[60px] py-20 max-w-[1300px] mx-auto border-t border-border">
+  <section className="px-5 md:px-12 py-24 max-w-[1440px] mx-auto">
     <FadeIn>
-      <div className="grid md:grid-cols-[1fr_1.6fr] gap-10 md:gap-16">
-        <div>
-          <p className="text-[0.65rem] tracking-[0.22em] uppercase text-primary flex items-center gap-2.5 mb-5">
-            <span className="w-6 h-px bg-primary inline-block" />
-            De bônus
-          </p>
-          <p className="font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.2] text-cream">
-            Escrevo sabendo o que o diretor de arte vai fazer com o texto. Fui dupla de mim mesmo por muito tempo.
+      <div className="grid lg:grid-cols-12 gap-10 border-t border-foreground pt-10">
+        <div className="lg:col-span-5">
+          <p className="font-mono text-[0.72rem] text-primary mb-5">de bônus</p>
+          <p className="font-ed text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.05] tracking-[-0.01em]">
+            Fui dupla de mim mesmo por muito tempo. Escrevo sabendo o que o diretor de arte vai fazer com o texto.
           </p>
         </div>
-        <ul className="grid sm:grid-cols-2 gap-px bg-border border border-border self-start">
+        <ul className="lg:col-span-6 lg:col-start-7 divide-y divide-border border-y border-border self-start">
           {ITEMS.map((it) => (
-            <li key={it.to} className="bg-background">
-              <Link to={it.to} className="group block p-6 h-full hover:bg-bg2 transition-colors">
-                <p className="font-display text-[1.35rem] tracking-[0.04em] text-foreground group-hover:text-primary transition-colors">
-                  {it.title} <span className="inline-block group-hover:translate-x-1 transition-transform">→</span>
-                </p>
-                <p className="text-[0.78rem] text-muted-foreground mt-1.5 leading-[1.6]">{it.note}</p>
+            <li key={it.to}>
+              <Link to={it.to} className="group grid grid-cols-[1fr_auto] items-baseline gap-4 py-5">
+                <span>
+                  <span className="font-ed text-[1.8rem] leading-none group-hover:text-primary transition-colors">{it.title}</span>
+                  <span className="block font-mono text-[0.7rem] text-muted-foreground mt-2">{it.note}</span>
+                </span>
+                <span className="font-mono text-[0.9rem] group-hover:translate-x-1 group-hover:text-primary transition-all">→</span>
               </Link>
             </li>
           ))}
