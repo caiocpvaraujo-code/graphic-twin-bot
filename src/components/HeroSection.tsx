@@ -14,6 +14,21 @@ const HeroSection = () => {
             <span className="text-primary animate-pulse">●</span> redator publicitário · brasília, df · disponível
           </p>
         </FadeIn>
+        <FadeIn delay={0.04}>
+          <Link
+            to="/nova"
+            aria-label="Abrir o presente feito para a NOVA"
+            className="group relative mb-10 md:mb-12 inline-flex max-w-[560px] items-center gap-4 -rotate-[1.5deg] bg-primary text-primary-foreground px-5 py-4 md:px-6 md:py-5 shadow-[0_10px_30px_rgba(0,0,0,.45)] transition-transform duration-300 hover:rotate-0 hover:scale-[1.02]"
+          >
+            <span aria-hidden className="text-[2rem] md:text-[2.4rem] leading-none animate-bounce">🎁</span>
+            <span className="flex flex-col">
+              <span className="font-pen text-[1.5rem] md:text-[1.8rem] leading-none">Ei, NOVA: tem um presente pra vocês aqui.</span>
+              <span className="mt-2 font-mono text-[0.7rem] tracking-[0.04em] lowercase opacity-90">
+                uma campanha que fiz só pra nova · abrir o presente →
+              </span>
+            </span>
+          </Link>
+        </FadeIn>
         <FadeIn delay={0.08}>
           <h1 className="font-ed text-[clamp(3.6rem,9.6vw,10rem)] leading-[0.9] tracking-[-0.025em] text-foreground">
             Escrevo pra
