@@ -43,6 +43,7 @@ const Caso = () => {
   const c = getCase(slug);
   const [open, setOpen] = useState<{ src: string; alt: string } | null>(null);
 
+  if (slug === "sebrae") return <Navigate to="/nova" replace />;
   if (!c) return <Navigate to="/" replace />;
   if (c.external) return <Navigate to={c.external} replace />;
 
@@ -107,7 +108,7 @@ const Caso = () => {
                 aria-label={`Ampliar: ${c.cover.alt}`}
                 className="tape block w-full bg-[#fbf8f1] p-3 paper-shadow"
               >
-                <img src={c.cover.src} alt={c.cover.alt} className="w-full aspect-[4/3] object-cover" />
+                <img src={c.cover.src} alt={c.cover.alt} className="block w-full h-auto max-h-[620px] object-contain" />
               </button>
               <figcaption className="absolute -bottom-8 right-3 font-pen text-[1.45rem] leading-none text-primary -rotate-2">
                 {c.note}
@@ -242,7 +243,7 @@ const Caso = () => {
                 {next.title}
               </p>
             </div>
-            <img src={next.cover.src} alt="" className="hidden md:block w-full aspect-[4/3] object-cover paper-shadow rotate-2 group-hover:rotate-0 transition-transform" />
+            <img src={next.cover.src} alt="" className="hidden md:block w-full h-auto max-h-[220px] object-contain bg-[#fbf8f1] p-1.5 paper-shadow rotate-2 group-hover:rotate-0 transition-transform" />
           </Link>
         </div>
       </main>

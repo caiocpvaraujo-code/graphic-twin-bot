@@ -17,6 +17,7 @@ const Index = () => {
       <HeroSection />
       <MarqueeSection />
       <CaseList />
+      <MarqueeSection variant="lines" />
       <AlsoSection />
       <ContactSection />
       <Footer />
