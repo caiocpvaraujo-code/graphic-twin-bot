@@ -1,72 +1,67 @@
+import { Link } from "react-router-dom";
 import FadeIn from "./FadeIn";
 import heroPhoto from "@/assets/hero-photo.jpg";
 
-const chips = ["Social Media", "Copywriting", "Design", "EDIÇÃO DE VÍDEO", "Endomarketing", "Mobile Creator", "Tráfego Pago", "Inteligência Artificial"];
-
 const HeroSection = () => {
   return (
-    <section className="min-h-[55vh] md:min-h-[60vh] grid grid-cols-1 md:grid-cols-2 relative overflow-hidden">
-      <div className="flex flex-col justify-end p-[100px_28px_40px] md:p-[120px_60px_48px] relative z-[2]">
+    <section className="min-h-[88vh] grid grid-cols-1 md:grid-cols-[1.25fr_1fr] relative overflow-hidden">
+      <div className="flex flex-col justify-end p-[110px_28px_56px] md:p-[140px_60px_72px] relative z-[2]">
         <FadeIn>
-          <p className="text-[0.68rem] tracking-[0.22em] uppercase text-primary mb-7 flex items-center gap-3">SEU PRÓXIMO PUBLICITÁRIO
+          <p className="text-[0.68rem] tracking-[0.22em] uppercase text-primary mb-8 flex items-center gap-3">
+            Redator publicitário
             <span className="w-8 h-px bg-primary inline-block" />
-            Disponível agora · Brasília
+            Brasília
           </p>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <h1 className="font-display text-[clamp(4.5rem,9vw,11rem)] leading-[0.88] tracking-[0.01em] mb-10">
-            A arte<br />
-            de <span className="text-outline">conectar</span><br />
-            <span className="text-primary">ideias</span>
+          <h1 className="font-serif text-[clamp(3.2rem,7.4vw,7.6rem)] leading-[0.98] tracking-[-0.015em] text-cream mb-10">
+            Escrevo
+            <br />
+            pra ficar
+            <br />
+            <span className="italic text-primary">na cabeça.</span>
           </h1>
         </FadeIn>
         <FadeIn delay={0.2}>
-          <p className="font-serif italic text-[1.25rem] text-warm leading-relaxed max-w-[380px] mb-12">
-            Comunicação que transforma.<br />
-            Criatividade que conecta.<br />
-            Quero permanecer na memória das pessoas muito depois de bater as botas.
+          <p className="text-[1.02rem] text-warm leading-[1.75] max-w-[470px] mb-10">
+            Sou o Caio, formando em Publicidade pela UnB. Meu plano é um pouco mórbido: continuar na memória das
+            pessoas muito depois de bater as botas. Enquanto isso não acontece, escrevo título, roteiro e a ideia
+            que vem antes dos dois.
           </p>
         </FadeIn>
         <FadeIn delay={0.3}>
-          <div className="flex flex-wrap gap-2.5">
-            {chips.map((chip) =>
-            <span
-              key={chip}
-              className="chip border border-border px-[18px] py-[7px] rounded-full text-[0.68rem] tracking-[0.12em] uppercase text-muted-foreground hover:border-primary hover:text-foreground transition-all duration-300 cursor-default">
-              
-                {chip}
-              </span>
-            )}
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#trabalhos"
+              className="bg-primary text-primary-foreground px-8 py-3.5 text-[0.72rem] tracking-[0.15em] uppercase hover:bg-accent transition-colors duration-300"
+            >
+              Ver os trabalhos
+            </a>
+            <Link
+              to="/titulos"
+              className="border border-border text-foreground px-8 py-3.5 text-[0.72rem] tracking-[0.15em] uppercase hover:border-primary hover:text-primary transition-colors duration-300"
+            >
+              Ler só os títulos
+            </Link>
           </div>
         </FadeIn>
       </div>
-      <div className="relative overflow-hidden h-[50vh] md:h-auto">
+      <div className="relative overflow-hidden h-[46vh] md:h-auto">
         <img
           src={heroPhoto}
           alt="Caio Vinícios"
-          className="w-full h-full object-cover object-top brightness-[0.92] contrast-[1.08] grayscale-[15%]" />
-        
+          className="w-full h-full object-cover object-top brightness-[0.9] contrast-[1.08] grayscale-[25%]"
+        />
         <div
           className="absolute inset-0"
           style={{
             background:
-            "linear-gradient(to right, hsl(var(--background)) 0%, transparent 30%), linear-gradient(to top, hsl(var(--background)) 0%, transparent 25%)"
-          }} />
-        
+              "linear-gradient(to right, hsl(var(--background)) 0%, transparent 35%), linear-gradient(to top, hsl(var(--background)) 0%, transparent 30%)",
+          }}
+        />
       </div>
-      {/* Scroll indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 z-[3] opacity-60">
-        <span className="text-[0.6rem] tracking-[0.22em] uppercase text-muted-foreground">Scroll</span>
-        <div
-          className="w-px h-14"
-          style={{
-            background: "linear-gradient(hsl(var(--terra)), transparent)",
-            animation: "scrollPulse 2.2s infinite"
-          }} />
-        
-      </div>
-    </section>);
-
+    </section>
+  );
 };
 
 export default HeroSection;

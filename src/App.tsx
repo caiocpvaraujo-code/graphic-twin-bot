@@ -11,6 +11,9 @@ import Copywriting from "./pages/Copywriting.tsx";
 import Design from "./pages/Design.tsx";
 import Video from "./pages/Video.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Caso from "./pages/Caso.tsx";
+import Titulos from "./pages/Titulos.tsx";
+import Nova from "./pages/Nova.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 
 const queryClient = new QueryClient();
@@ -30,6 +33,9 @@ const App = () => (
           <Route path="/copywriting" element={<Copywriting />} />
           <Route path="/design" element={<Design />} />
           <Route path="/video" element={<Video />} />
+          <Route path="/trabalhos/:slug" element={<Caso />} />
+          <Route path="/titulos" element={<Titulos />} />
+          <Route path="/nova" element={<Nova />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

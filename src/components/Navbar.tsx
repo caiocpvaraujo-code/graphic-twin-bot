@@ -4,10 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 /* Sobre e Trabalhos viram rotas próprias.
    Habilidades e Contato continuam sendo seções da home. */
 const NAV_ITEMS = [
+  { label: "Trabalhos", kind: "anchor", target: "trabalhos" },
+  { label: "Títulos", kind: "route", target: "/titulos" },
+  { label: "Para a NOVA", kind: "route", target: "/nova" },
   { label: "Sobre", kind: "route", target: "/sobre" },
-  { label: "Trabalhos", kind: "route", target: "/curriculo" },
-  { label: "Habilidades", kind: "anchor", target: "habilidades" },
-  { label: "Contato", kind: "anchor", target: "contato" },
+  { label: "Currículo", kind: "route", target: "/curriculo" },
 ] as const;
 
 const Navbar = () => {
@@ -42,6 +43,24 @@ const Navbar = () => {
       >
         Caio <b className="not-italic text-primary font-semibold">Vinícios</b>
       </Link>
+
+      <ul className="flex md:hidden gap-4 list-none">
+        <li>
+          <a href={anchorHref("trabalhos")} className="text-muted-foreground text-[0.62rem] tracking-[0.14em] uppercase">
+            Trabalhos
+          </a>
+        </li>
+        <li>
+          <Link to="/titulos" className="text-muted-foreground text-[0.62rem] tracking-[0.14em] uppercase">
+            Títulos
+          </Link>
+        </li>
+        <li>
+          <Link to="/nova" className="text-primary text-[0.62rem] tracking-[0.14em] uppercase">
+            NOVA
+          </Link>
+        </li>
+      </ul>
 
       <ul className="hidden md:flex gap-9 list-none">
         {NAV_ITEMS.map((item) => (

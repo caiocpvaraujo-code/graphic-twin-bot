@@ -2,9 +2,9 @@ import CustomCursor from "@/components/CustomCursor";
 import ProgressBar from "@/components/ProgressBar";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import WhatAreYouLookingFor from "@/components/WhatAreYouLookingFor";
+import CaseList from "@/components/CaseList";
+import AlsoSection from "@/components/AlsoSection";
 import MarqueeSection from "@/components/MarqueeSection";
-import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -15,9 +15,9 @@ const Index = () => {
       <ProgressBar />
       <Navbar />
       <HeroSection />
-      <WhatAreYouLookingFor />
       <MarqueeSection />
-      <SkillsSection />
+      <CaseList />
+      <AlsoSection />
       <ContactSection />
       <Footer />
     </>

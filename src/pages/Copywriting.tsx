@@ -393,11 +393,11 @@ const SCRIPTS = {
     title: "A Cruz · filme de apresentação",
     what: "Roteiro integral do filme institucional. A estrutura parte da cruz de cenário que ele carregava como ator na Via Sacra e a coloca contra as cruzes reais de quem assistia: o peso que ele devolvia no fim do dia e o peso que os outros levavam para casa. A anáfora central organiza as três frentes de mandato sem transformar o texto em prestação de contas.",
     lines: [
-      "Durante onze anos eu subi o Morro da Capelinha, carregando uma cruz nas costas, na frente de quase 100 mil pessoas.",
+      "Durante onze anos eu subi o morro, carregando uma cruz nas costas, na frente de quase 100 mil pessoas.",
       "Eu era o Jesus da Via Sacra de Planaltina, a maior do Distrito Federal.",
       "Lá em cima, quando eu olhava pra baixo, eu não enxergava só a plateia. Eu imaginava as cruzes que eles carregavam também.",
       "A minha era leve, de cenário. As deles eram de verdade, do dia a dia.",
-      "Meu nome é Cláudio Abrantes. Eu não nasci aqui. Vim lá do sertão do Nordeste, ainda criança, com a mesma história de milhares de famílias que construíram essa cidade.",
+      "Eu não nasci aqui. Vim lá do sertão do Nordeste, ainda criança, com a mesma história de milhares de famílias que construíram essa cidade.",
       "Fui criado e formado na periferia de Brasília. Foi lá que essa terra me adotou e eu adotei ela de volta.",
       "Como manda o padrão brasiliense, o meu sonho era um concurso público. Passei, virei policial civil, e aquilo transformou a condição da minha vida.",
       "Mas aquela visão do morro... me fazia sonhar em mudar, não só a minha, mas outras vidas também.",
@@ -410,7 +410,6 @@ const SCRIPTS = {
       "Porque aquela cruz cinematográfica, eu devolvia no final do dia.",
       "Mas a cruz da realidade, tem gente nessa cidade que carrega ela a vida inteira.",
       "É por isso que eu posso até ter descido daquele morro, mas meus olhos e meu coração nunca saíram de lá.",
-      "Meu nome é Cláudio Abrantes. Faz bem a Brasília.",
     ],
   },
 };
