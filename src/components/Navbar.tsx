@@ -1,31 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-/* Menu do book de redator. O link da vaga é o próprio logo da NOVA. */
+/* Menu do book de redator. */
 const NAV_ITEMS = [
   { label: "Trabalhos", kind: "anchor", target: "trabalhos" },
   { label: "Títulos", kind: "route", target: "/titulos" },
   { label: "Sobre", kind: "route", target: "/sobre" },
   { label: "Currículo", kind: "route", target: "/curriculo" },
 ] as const;
-
-const NovaMark = ({ className = "" }: { className?: string }) => (
-  <Link
-    to="/nova"
-    aria-label="Ideia especulativa feita para a NOVA"
-    title="Feito para a NOVA"
-    className={`group relative inline-flex items-center gap-2 ${className}`}
-  >
-    <span className="font-pen text-[1.05rem] leading-none text-primary -rotate-3 hidden sm:inline">para a</span>
-    <img
-      src="/img/nova/nova-smile.png"
-      alt="NOVA"
-      width={300}
-      height={110}
-      className="nova-logo h-[22px] w-auto transition-transform duration-300 group-hover:-rotate-3"
-    />
-  </Link>
-);
 
 const Navbar = () => {
   const [solid, setSolid] = useState(false);
@@ -81,7 +63,6 @@ const Navbar = () => {
         <a href={anchorHref("trabalhos")} className={`${linkClass} md:hidden`}>
           trabalhos
         </a>
-        <NovaMark />
         <a
           href={anchorHref("contato")}
           className="hidden md:inline-block font-mono text-[0.7rem] lowercase border border-foreground text-foreground px-4 py-2 hover:bg-foreground hover:text-background transition-colors"
