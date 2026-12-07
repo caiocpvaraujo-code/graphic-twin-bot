@@ -13,7 +13,6 @@ import Video from "./pages/Video.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Caso from "./pages/Caso.tsx";
 import Titulos from "./pages/Titulos.tsx";
-import Nova from "./pages/Nova.tsx";
 import ScrollToTop from "./components/ScrollToTop.tsx";
 import ThemeByRoute from "./components/ThemeByRoute.tsx";
 
@@ -37,7 +36,6 @@ const App = () => (
           <Route path="/video" element={<Video />} />
           <Route path="/trabalhos/:slug" element={<Caso />} />
           <Route path="/titulos" element={<Titulos />} />
-          <Route path="/nova" element={<Nova />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -43,7 +43,6 @@ const Caso = () => {
   const c = getCase(slug);
   const [open, setOpen] = useState<{ src: string; alt: string } | null>(null);
 
-  if (slug === "sebrae") return <Navigate to="/nova" replace />;
   if (!c) return <Navigate to="/" replace />;
   if (c.external) return <Navigate to={c.external} replace />;
 
