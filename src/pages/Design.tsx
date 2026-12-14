@@ -46,8 +46,8 @@ import abpc3 from "@/assets/abpc/abpc-3.png";
 import abpc4 from "@/assets/abpc/abpc-4.png";
 import abpc5 from "@/assets/abpc/abpc-5.jpeg";
 
-const GDF_FEED   = [feed1,feed2,feed3,feed4,feed5,feed6,feed7,feed8,feed9,feed10,feed11,feed12,feed13,feed14,feed15];
-const GDF_STORY  = [story1,story2,story3,story4,story5,story6,story7,story8,story9,story10,story11,story12,story13,story14,story15];
+export const GDF_FEED   = [feed1,feed2,feed3,feed4,feed5,feed6,feed7,feed8,feed9,feed10,feed11,feed12,feed13,feed14,feed15];
+export const GDF_STORY  = [story1,story2,story3,story4,story5,story6,story7,story8,story9,story10,story11,story12,story13,story14,story15];
 const ABPC_IMGS  = [abpc1,abpc2,abpc5];
 
 /* ─── Lightbox ─── */
@@ -57,7 +57,7 @@ interface LightboxProps {
   onClose: () => void;
 }
 
-const Lightbox = ({ images, startIndex, onClose }: LightboxProps) => {
+export const Lightbox = ({ images, startIndex, onClose }: LightboxProps) => {
   const [idx, setIdx] = useState(startIndex);
 
   const prev = useCallback(() => setIdx((i) => Math.max(0, i - 1)), []);
@@ -147,7 +147,7 @@ const Lightbox = ({ images, startIndex, onClose }: LightboxProps) => {
 };
 
 /* ─── Clickable thumbnail ─── */
-const Thumb = ({
+export const Thumb = ({
   src, alt, className, onClick,
 }: {
   src: string; alt: string; className?: string; onClick: () => void;
@@ -166,7 +166,7 @@ const Thumb = ({
   </motion.button>
 );
 
-const BELAVIA_IMGS = [
+export const BELAVIA_IMGS = [
   "/img/belavia/belavia-1.jpg",
   "/img/belavia/belavia-2.jpg",
   "/img/belavia/belavia-3.jpg",
@@ -178,7 +178,7 @@ const BELAVIA_IMGS = [
   "/img/belavia/belavia-9.jpg",
 ];
 
-const BELAVIA_STORIES = [
+export const BELAVIA_STORIES = [
   "/img/belavia/story-1.jpg",
   "/img/belavia/story-2.jpg",
   "/img/belavia/story-3.jpg",
@@ -187,9 +187,9 @@ const BELAVIA_STORIES = [
   "/img/belavia/story-6.jpg",
 ];
 
-const VIVO_PUB = [1, 4, 5, 17, 18, 2].map((n) => `/img/vivo/vivo-${String(n).padStart(2, "0")}.jpg`);
+export const VIVO_PUB = [1, 4, 5, 17, 18, 2].map((n) => `/img/vivo/vivo-${String(n).padStart(2, "0")}.jpg`);
 const VIVO_ENDO = [10, 11, 16, 19, 8, 13, 14, 3, 9, 15, 6, 7].map((n) => `/img/vivo/vivo-${String(n).padStart(2, "0")}.jpg`);
-const TAREA_REDES = [2, 6, 3, 7, 13, 12, 5, 11, 10, 8, 15, 1, 4].map((n) => `/img/tarea/tarea-${String(n).padStart(2, "0")}.jpg`);
+export const TAREA_REDES = [2, 6, 3, 7, 13, 12, 5, 11, 10, 8, 15, 1, 4].map((n) => `/img/tarea/tarea-${String(n).padStart(2, "0")}.jpg`);
 const TAREA_KIT = [16, 14, 9].map((n) => `/img/tarea/tarea-${String(n).padStart(2, "0")}.jpg`);
 
 const COLINHA_IMGS = ["/img/web/colinha-1.jpg", "/img/web/colinha-2.jpg"];
@@ -204,8 +204,8 @@ const Design = () => {
 
   return (
     <PageLayout
-      eyebrow="05 · Direção de Arte"
-      title="Design"
+      eyebrow="05 · Direção de Arte / Design"
+      title="Direção de Arte / Design"
       subtitle="Recebo uma logo. Devolvo um sistema."
     >
       {/* ══ Case 01 — VGDF ══ */}

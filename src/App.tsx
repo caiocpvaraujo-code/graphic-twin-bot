@@ -10,6 +10,7 @@ import Storymaker from "./pages/Storymaker.tsx";
 import Copywriting from "./pages/Copywriting.tsx";
 import Design from "./pages/Design.tsx";
 import Video from "./pages/Video.tsx";
+import SocialMedia from "./pages/SocialMedia.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Caso from "./pages/Caso.tsx";
 import Titulos from "./pages/Titulos.tsx";
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/copywriting" element={<Copywriting />} />
           <Route path="/design" element={<Design />} />
           <Route path="/video" element={<Video />} />
+          <Route path="/social" element={<SocialMedia />} />
           <Route path="/trabalhos/:slug" element={<Caso />} />
           <Route path="/titulos" element={<Titulos />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

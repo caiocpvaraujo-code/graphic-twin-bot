@@ -3,7 +3,8 @@ import FadeIn from "./FadeIn";
 
 /* O resto do repertório: quem escreve sabendo o que o diretor de arte vai fazer com o texto. */
 const ITEMS = [
-  { to: "/design", title: "Direção de arte", note: "Vivo, Vice-Governadoria do DF, Belavia" },
+  { to: "/social", title: "Social media", note: "Belavia, Vice-Governadoria do DF, Tarea" },
+  { to: "/design", title: "Direção de arte / design", note: "Vivo, Vice-Governadoria do DF, Belavia" },
   { to: "/video", title: "Edição de vídeo", note: "70 peças em 53 dias na campanha da Dayse" },
   { to: "/storymaker", title: "Storymaker", note: "Cobertura em tempo real, celular na mão" },
   { to: "/curriculo", title: "Currículo", note: "Vivo, GDF, Incine, Qu4tro, Tarea" },

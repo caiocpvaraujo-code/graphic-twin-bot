@@ -8,7 +8,7 @@ import workFreela3 from "@/assets/work-freela-3.jpg";
 import videoRedesSociais from "@/assets/video-redes-sociais.jpeg";
 
 /* ─── Campanha Dayse Amarilio 40222 ─── */
-const DAYSE_VIDEOS = [
+export const DAYSE_VIDEOS = [
   {
     key: "carreata",
     kind: "Motion",
@@ -72,7 +72,7 @@ const DAYSE_VIDEOS = [
 ];
 
 /* ─── Card de vídeo vertical ─── */
-const VideoCard = ({
+export const VideoCard = ({
   num,
   kind,
   title,
