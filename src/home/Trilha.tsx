@@ -174,7 +174,7 @@ const Trilha = () => {
                 className="block whitespace-nowrap italic text-[0.85rem] md:text-[1.05rem] leading-tight -mt-0.5 mr-5"
                 style={{ color: "#ff5b14", fontFamily: "Switzer, system-ui, sans-serif", transform: "rotate(-3deg)" }}
               >
-                bota um somzinho de cria, maninho
+                bota a giripoca pra piar
               </span>
             </motion.div>
           )}
