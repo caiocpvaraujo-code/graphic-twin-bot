@@ -1,224 +1,140 @@
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import PageLayout from "@/components/PageLayout";
-import FadeIn from "@/components/FadeIn";
-import { VideoModal } from "@/components/PieceModals";
-import {
-  Lightbox,
-  Thumb,
-  GDF_FEED,
-  GDF_STORY,
-  BELAVIA_IMGS,
-  BELAVIA_STORIES,
-  VIVO_PUB,
-  TAREA_REDES,
-} from "./Design";
-import { DAYSE_VIDEOS, VideoCard } from "./Video";
+import { motion } from "framer-motion";
+import { Aba, Projeto, Grupo, Telas, Filmes, Mosaico, useVisor } from "@/home/aba/Kit";
+import { BELAVIA_IMGS, BELAVIA_STORIES, GDF_FEED, GDF_STORY, TAREA_REDES, VIVO_PUB, DAYSE_VIDEOS } from "@/data/pecas";
 
 /* Social media: a mesma pessoa planeja a pauta, escreve, faz a arte e corta o vídeo.
    As peças são as mesmas de /design e /video, contadas pelo lado de quem cuida do perfil. */
 
-const Tags = ({ items }: { items: string[] }) => (
-  <div className="flex flex-wrap gap-2">
-    {items.map((tag) => (
-      <span
-        key={tag}
-        className="bg-primary/10 border border-primary/20 text-amber text-[0.62rem] tracking-[0.1em] uppercase px-2.5 py-1 rounded-sm"
-      >
-        {tag}
-      </span>
-    ))}
-  </div>
-);
-
-const CaseHead = ({ num, name, role, when }: { num: string; name: string; role: string; when: string }) => (
-  <div className="flex flex-col md:flex-row justify-between md:items-end border-b border-border pb-7 mb-10">
-    <div>
-      <span className="font-serif italic text-primary text-[0.95rem]">{num}</span>
-      <h2 className="font-display text-[clamp(2.6rem,7vw,7rem)] leading-[0.88] text-foreground">{name}</h2>
-      <p className="text-[0.8rem] text-muted-foreground tracking-[0.06em] mt-1.5">{role}</p>
-    </div>
-    <p className="font-serif italic text-[1.05rem] text-warm mt-4 md:mt-0">{when}</p>
-  </div>
-);
-
-const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[0.65rem] tracking-[0.18em] uppercase text-muted-foreground mb-4">{children}</p>
-);
-
-const Text = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[0.9rem] leading-[1.9] text-warm max-w-[720px] mb-10">{children}</p>
-);
-
 const ROTINA = [
-  { label: "Pauta", value: "Calendário e o assunto de cada post" },
-  { label: "Texto", value: "Legenda, carrossel, roteiro de Reels" },
-  { label: "Arte", value: "Feed e stories dentro da identidade da marca" },
-  { label: "Vídeo", value: "Corte, legenda na tela, trilha e capa" },
+  { k: "Pauta", v: "o calendário e o assunto de cada post" },
+  { k: "Texto", v: "legenda, carrossel, roteiro de Reels" },
+  { k: "Arte", v: "feed e stories dentro da marca" },
+  { k: "Vídeo", v: "corte, legenda na tela, trilha e capa" },
 ];
 
+/* grade de perfil: o feed como o seguidor vê */
+const Perfil = ({ nome, avatar, imgs, alt, onOpen }: { nome: string; avatar: string; imgs: string[]; alt: string; onOpen: (imgs: string[], i: number) => void }) => (
+  <div className="max-w-[720px]">
+    <div className="flex items-center gap-4 mb-5">
+      <span className="w-14 h-14 rounded-full p-[3px] shrink-0" style={{ background: "var(--pen)" }}>
+        <img src={avatar} alt={`Logo ${nome}`} className="w-full h-full rounded-full object-cover" style={{ outline: "3px solid var(--ink)" }} />
+      </span>
+      <div>
+        <p className="font-medium text-[1.05rem]">{nome}</p>
+        <p className="text-[0.9rem]" style={{ color: "var(--ash)" }}>{imgs.length} posts aqui, todos meus</p>
+      </div>
+    </div>
+    <div className="grid grid-cols-3 gap-[3px]">
+      {imgs.map((src, i) => (
+        <motion.button
+          key={src}
+          type="button"
+          onClick={() => onOpen(imgs, i)}
+          data-cursor="ampliar"
+          className="relative aspect-[4/5] overflow-hidden"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: (i % 9) * 0.04 }}
+          whileHover="h"
+        >
+          <motion.img src={src} alt={`${alt} ${i + 1}`} loading="lazy" className="w-full h-full object-cover" variants={{ h: { scale: 1.08 } }} transition={{ duration: 0.5 }} />
+        </motion.button>
+      ))}
+    </div>
+  </div>
+);
+
 const SocialMedia = () => {
-  const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
-  const [video, setVideo] = useState<string | null>(null);
-  const open = (images: string[], index: number) => setLightbox({ images, index });
-  const activeVideo = DAYSE_VIDEOS.find((v) => v.key === video);
-
+  const { abrir, visor } = useVisor();
   return (
-    <PageLayout
-      eyebrow="07 · Social Media"
-      title="Social Media"
-      subtitle="Cuido do perfil da marca da pauta ao post publicado."
+    <Aba
+      title="Social media"
+      sub={<p>Escrevo a legenda, faço a arte e edito o vídeo. O post sai inteiro da mesma mão.</p>}
+      fotos={[BELAVIA_STORIES[0], DAYSE_VIDEOS[0].poster, BELAVIA_IMGS[2], TAREA_REDES[1], GDF_STORY[1]]}
     >
-      <FadeIn>
-        <p className="text-[0.95rem] leading-[1.9] text-warm max-w-[760px] mb-12">
-          Escrevo a legenda, faço a arte e edito o vídeo. Por isso o post sai inteiro da
-          mesma mão, e a marca não muda de voz entre o texto e a imagem. Abaixo estão os
-          perfis que eu toquei, com as peças que publiquei em cada um.
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0.5 mb-24">
-          {ROTINA.map((item) => (
-            <div key={item.label} className="bg-bg3 p-6">
-              <p className="text-[0.62rem] tracking-[0.18em] uppercase text-primary mb-2">{item.label}</p>
-              <p className="text-[0.85rem] text-warm leading-relaxed">{item.value}</p>
-            </div>
+      <section className="px-5 md:px-12 pb-20 md:pb-28">
+        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6">
+          {ROTINA.map((r, i) => (
+            <motion.li
+              key={r.k}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.12 }}
+              className="relative"
+            >
+              <span className="font-tank uppercase text-[clamp(2.6rem,6vw,4.6rem)] leading-none block">{r.k}</span>
+              <span className="italic text-[1.05rem] block mt-2 max-w-[22ch]" style={{ color: "var(--pen)" }}>{r.v}</span>
+              {i < ROTINA.length - 1 && (
+                <svg viewBox="0 0 60 20" className="hidden lg:block absolute top-6 -right-2 w-12 h-5" fill="none" stroke="var(--pen)" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
+                  <path d="M2 11 C 20 6, 36 15, 54 9 M46 3 L55 9 L47 16" />
+                </svg>
+              )}
+            </motion.li>
           ))}
-        </div>
-      </FadeIn>
+        </ol>
+      </section>
 
-      {/* 01 · Belavia */}
-      <FadeIn>
-        <CaseHead
-          num="01"
-          name="Belavia"
-          role="Construtora de pavimentação · Freela pela Quatro Comunicação"
-          when="2026, em andamento"
-        />
-        <Text>
-          Faço o feed e os stories da Belavia. A série Engenharia Explica pega assunto de obra,
-          como drenagem, inclinação da via e as camadas debaixo do asfalto, e explica para quem
-          só vê a rua pronta. O sistema visual também é meu, então cada post novo já nasce
-          dentro da marca.
-        </Text>
-        <Label>Feed · clique para ampliar</Label>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-10">
-          {BELAVIA_IMGS.map((img, i) => (
-            <Thumb key={img} src={img} alt={`Belavia, post ${i + 1}`} className="aspect-[4/5]" onClick={() => open(BELAVIA_IMGS, i)} />
-          ))}
-        </div>
-        <Label>Stories · série Engenharia Explica</Label>
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mb-6">
-          {BELAVIA_STORIES.map((img, i) => (
-            <Thumb key={img} src={img} alt={`Belavia, story ${i + 1}`} className="aspect-[9/16]" onClick={() => open(BELAVIA_STORIES, i)} />
-          ))}
-        </div>
-        <div className="mb-24">
-          <Tags items={["Feed", "Stories", "Série de conteúdo", "Construção civil"]} />
-        </div>
-      </FadeIn>
+      <Projeto
+        nome="Bela Via"
+        nota="assunto de obra explicado para quem só vê a rua pronta."
+        meta="Construtora de pavimentação · freela pela Quatro Comunicação"
+        quando="2026, em andamento"
+        tags={["Feed", "Stories", "Série de conteúdo", "Construção civil"]}
+        historia={[
+          "Faço o feed e os stories da Bela Via. A série Engenharia Explica pega assunto de obra, como drenagem, inclinação da via e as camadas debaixo do asfalto, e explica para quem só vê a rua pronta.",
+          "O sistema visual também é meu, então cada post novo já nasce dentro da marca.",
+        ]}
+      >
+        <Perfil nome="Bela Via" avatar="/img/perfil/belavia.webp" imgs={BELAVIA_IMGS} alt="Bela Via, post" onOpen={abrir} />
+        <Grupo>stories da série</Grupo>
+        <Telas imgs={BELAVIA_STORIES} alt="Bela Via, story" onOpen={abrir} />
+      </Projeto>
 
-      {/* 02 · Campanha 40222 */}
-      <FadeIn>
-        <CaseHead
-          num="02"
-          name="Campanha 40222"
-          role="Dayse Amarilio, eleita deputada distrital · Vídeo e redação"
-          when="ago a out 2026"
-        />
-        <Text>
-          Em 53 dias foram mais de 70 peças: corte de discurso, meme, ranking, motion e
-          entrevista reeditada para o celular. Seis delas estão aqui. Clique para assistir e
-          ler o que eu fiz em cada uma.
-        </Text>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-24">
-          {DAYSE_VIDEOS.map((v, i) => (
-            <VideoCard
-              key={v.key}
-              num={String(i + 1).padStart(2, "0")}
-              kind={v.kind}
-              title={v.title}
-              subtitle={v.subtitle}
-              tags={v.tags}
-              poster={v.poster}
-              onClick={() => setVideo(v.key)}
-            />
-          ))}
-        </div>
-      </FadeIn>
+      <Projeto
+        nome="Campanha 40222"
+        nota="53 dias, mais de 70 peças. terminou eleita."
+        meta="Dayse Amarilio, eleita deputada distrital · vídeo e redação"
+        quando="ago a out 2026"
+        tags={["Motion", "Humor", "Reel editorial", "Corte vertical"]}
+      >
+        <Filmes filmes={DAYSE_VIDEOS} />
+      </Projeto>
 
-      {/* 03 · VGDF */}
-      <FadeIn>
-        <CaseHead
-          num="03"
-          name="VGDF"
-          role="Vice-Governadoria do Distrito Federal · Assessoria de Comunicação"
-          when="abr a jun 2026"
-        />
-        <Text>
-          Fiz as peças das redes da Vice-Governadoria: feed informativo e stories sobre
-          mobilidade, meio ambiente, inclusão social e agenda do governo. Perfil de governo
-          tem que explicar serviço público em um quadrado, e o cidadão precisa entender sem
-          abrir a legenda.
-        </Text>
-        <Label>Feed · clique para ampliar</Label>
-        <div className="grid grid-cols-3 md:grid-cols-5 gap-1.5 mb-10">
-          {GDF_FEED.map((img, i) => (
-            <Thumb key={i} src={img} alt={`Feed VGDF ${i + 1}`} className="aspect-square" onClick={() => open(GDF_FEED, i)} />
-          ))}
-        </div>
-        <Label>Stories</Label>
-        <div className="grid grid-cols-3 md:grid-cols-5 gap-1.5 mb-6">
-          {GDF_STORY.map((img, i) => (
-            <Thumb key={i} src={img} alt={`Story VGDF ${i + 1}`} className="aspect-[9/16]" onClick={() => open(GDF_STORY, i)} />
-          ))}
-        </div>
-        <div className="mb-24">
-          <Tags items={["Comunicação pública", "Feed", "Stories", "Governo"]} />
-        </div>
-      </FadeIn>
+      <Projeto
+        nome="VGDF"
+        nota="serviço público explicado em um quadrado, sem precisar abrir a legenda."
+        meta="Vice-Governadoria do Distrito Federal · assessoria de comunicação"
+        quando="abr a jun 2026"
+        tags={["Comunicação pública", "Feed", "Stories", "Governo"]}
+      >
+        <Perfil nome="VGDF" avatar="/img/perfil/vgdf.webp" imgs={GDF_FEED} alt="Feed VGDF" onOpen={abrir} />
+        <Grupo>stories</Grupo>
+        <Telas imgs={GDF_STORY} alt="Story VGDF" onOpen={abrir} />
+      </Projeto>
 
-      {/* 04 · Tarea */}
-      <FadeIn>
-        <CaseHead num="04" name="Tarea" role="Tarea Management · Estágio em marketing" when="2023 a 2024" />
-        <Text>
-          A Tarea não tinha perfil institucional, e eu montei a presença dela do zero. O feed
-          fala com dois públicos ao mesmo tempo: quem já trabalha lá e quem ainda pode vir a
-          trabalhar. Fotografia de gente de verdade e um card de texto que se repete viraram a
-          assinatura do perfil.
-        </Text>
-        <Label>Feed · clique para ampliar</Label>
-        <div className="columns-2 md:columns-4 gap-3 mb-6 [&>*]:mb-3">
-          {TAREA_REDES.map((img, i) => (
-            <Thumb key={img} src={img} alt={`Tarea, post ${i + 1}`} className="break-inside-avoid" onClick={() => open(TAREA_REDES, i)} />
-          ))}
-        </div>
-        <div className="mb-24">
-          <Tags items={["Perfil do zero", "Employer branding", "Feed"]} />
-        </div>
-      </FadeIn>
+      <Projeto
+        nome="Tarea"
+        nota="perfil montado do zero, para quem trabalha lá e para quem ainda vai."
+        meta="Tarea Management · estágio em marketing"
+        quando="2023 a 2024"
+        tags={["Perfil do zero", "Employer branding", "Feed"]}
+      >
+        <Perfil nome="Tarea" avatar="/img/perfil/tarea.webp" imgs={TAREA_REDES} alt="Tarea, post" onOpen={abrir} />
+      </Projeto>
 
-      {/* 05 · Vivo */}
-      <FadeIn>
-        <CaseHead num="05" name="Vivo" role="Telefônica Brasil · Estágio em marketing e comunicação" when="2024 a 2026" />
-        <Text>
-          Na Vivo eu fazia post e story para o Centro-Oeste dentro da régua nacional da marca,
-          incluindo a campanha Coração do Brasil com a Ana Castela. A peça regional tinha que
-          parecer Vivo e falar com quem mora aqui.
-        </Text>
-        <div className="columns-2 md:columns-4 gap-3 mb-6 [&>*]:mb-3">
-          {VIVO_PUB.map((img, i) => (
-            <Thumb key={img} src={img} alt={`Vivo, peça ${i + 1}`} className="break-inside-avoid" onClick={() => open(VIVO_PUB, i)} />
-          ))}
-        </div>
-        <Tags items={["Marca nacional", "Regional", "Post", "Story"]} />
-      </FadeIn>
-
-      <AnimatePresence>
-        {lightbox && (
-          <Lightbox images={lightbox.images} startIndex={lightbox.index} onClose={() => setLightbox(null)} />
-        )}
-      </AnimatePresence>
-      {activeVideo && <VideoModal piece={activeVideo} onClose={() => setVideo(null)} />}
-    </PageLayout>
+      <Projeto
+        nome="Vivo"
+        nota="tinha que parecer Vivo e falar com quem mora aqui."
+        meta="Telefônica Brasil · estágio em marketing e comunicação"
+        quando="2024 a 2026"
+        tags={["Marca nacional", "Regional", "Post", "Story"]}
+      >
+        <Mosaico imgs={VIVO_PUB} alt="Vivo, peça" onOpen={abrir} />
+      </Projeto>
+      {visor}
+    </Aba>
   );
 };
 

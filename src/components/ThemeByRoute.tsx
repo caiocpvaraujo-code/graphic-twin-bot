@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 /* As páginas de redação usam o tema de papel; design e vídeo seguem no escuro. */
-const PAPER = [/^\/$/, /^\/trabalhos\//, /^\/titulos/];
+const PAPER: RegExp[] = [];
 
 const ThemeByRoute = () => {
   const { pathname } = useLocation();

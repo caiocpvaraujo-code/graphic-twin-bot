@@ -6,10 +6,16 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      const t = setTimeout(() => {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
-      }, 120);
-      return () => clearTimeout(t);
+      /* a home monta as seções depois da capa: tenta algumas vezes até a âncora existir */
+      let n = 0;
+      const t = setInterval(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (el || ++n > 20) {
+          clearInterval(t);
+          el?.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 150);
+      return () => clearInterval(t);
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash]);

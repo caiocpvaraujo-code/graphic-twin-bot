@@ -1,0 +1,138 @@
+@import url("https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=switzer@300,400,500,600,300i,400i,500i&display=swap");
+
+/* Mundo da home: tinta preta, barra branca, caneta laranja. */
+.home,
+.wipe-layer,
+.ne-menu {
+  --ink: #0d0b09;
+  --ink-2: #17130f;
+  --bone: #f3efe6;
+  --pen: #ff5b14;
+  --pen-deep: #a83203;
+  --ash: #8b8378;
+  --line: rgba(243, 239, 230, 0.14);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: "Switzer", system-ui, sans-serif;
+  font-weight: 400;
+  cursor: none;
+}
+.home a,
+.home button,
+.home input,
+.home [role="button"] {
+  cursor: none;
+}
+@media (hover: none) {
+  .home,
+  .home a,
+  .home button,
+  .home input {
+    cursor: auto;
+  }
+}
+
+.home ::selection {
+  background: var(--pen);
+  color: var(--ink);
+}
+.home input {
+  caret-color: var(--pen);
+}
+.home :focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 4px;
+}
+
+.font-tank {
+  font-family: "Tanker", "Switzer", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.font-sw {
+  font-family: "Switzer", system-ui, sans-serif;
+}
+
+/* Traço de caneta desenhado */
+.pen-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.home ::-webkit-scrollbar {
+  width: 5px;
+}
+.home ::-webkit-scrollbar-thumb {
+  background: var(--pen);
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(var(--r, 0deg)) translateY(0); }
+  50% { transform: rotate(calc(var(--r, 0deg) * -1)) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── conteúdo antigo dentro da ID nova (currículo e redação) ─── */
+.aba-legado .font-display {
+  font-family: "Tanker", "Switzer", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.aba-legado .font-serif,
+.aba-legado .font-ed {
+  font-family: "Switzer", system-ui, sans-serif;
+  font-style: italic;
+  color: var(--pen);
+}
+.aba-legado .font-pen { font-family: "Switzer", system-ui, sans-serif; font-style: italic; color: var(--pen); }
+.aba-legado .font-mono { font-family: "Switzer", system-ui, sans-serif; }
+.aba-legado .text-primary,
+.aba-legado .text-amber,
+.aba-legado .text-gold,
+.aba-legado .text-terra { color: var(--pen); }
+.aba-legado .text-warm { color: rgba(243, 239, 230, 0.82); }
+.aba-legado .text-foreground,
+.aba-legado .text-cream,
+.aba-legado .text-white { color: var(--bone); }
+.aba-legado .text-muted-foreground { color: var(--ash); }
+.aba-legado .bg-bg2,
+.aba-legado .bg-bg3,
+.aba-legado .bg-card,
+.aba-legado .bg-secondary,
+.aba-legado .bg-muted { background-color: #1a1612; }
+.aba-legado .bg-primary { background-color: var(--pen); color: var(--ink); }
+.aba-legado .bg-primary\/10 { background-color: transparent; }
+.aba-legado .border-primary\/20,
+.aba-legado .border-primary\/30 { border-color: rgba(255, 91, 20, 0.45); }
+.aba-legado .border-primary,
+.aba-legado .border-l-2.border-primary { border-color: var(--pen); }
+.aba-legado .border-border,
+.aba-legado .border-foreground { border-color: var(--line); }
+.aba-legado .rounded-sm,
+.aba-legado .rounded { border-radius: 0; }
+.aba-legado .hover\:bg-accent:hover { background-color: var(--bone); color: var(--ink); }
+.aba-legado .hover\:text-primary:hover,
+.aba-legado .hover\:border-primary:hover { color: var(--pen); border-color: var(--pen); }
+/* rótulos pequenos em caixa alta viram anotação de caneta */
+.aba-legado .uppercase:not(.font-display) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.aba-legado .img-frame { overflow: hidden; }
+.aba-legado .z-\[600\] { z-index: 900; }

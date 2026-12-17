@@ -1,23 +1,26 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Aba } from "@/home/aba/Kit";
+import { useWipe } from "@/home/Wipe";
 
 const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+  const go = useWipe();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
+    <Aba title="Página errada" sub={<p>Essa página não existe. A ideia que você procura deve estar na home.</p>}>
+      <section className="px-5 md:px-12 pb-24 flex items-end gap-6">
+        <img src="/img/boneco/rasteiro.webp" alt="" className="h-[140px] md:h-[190px] w-auto" />
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            go("/", "Voltando");
+          }}
+          data-cursor="volta"
+          className="mb-6 inline-flex items-center gap-2 px-5 py-3 font-medium"
+          style={{ background: "var(--pen)", color: "var(--ink)" }}
+        >
+          voltar para a home
         </a>
-      </div>
-    </div>
+      </section>
+    </Aba>
   );
 };
 
