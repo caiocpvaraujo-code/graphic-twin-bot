@@ -188,9 +188,41 @@ const POSES = {
   pulo: "/img/boneco/pulo.webp",
   celular: "/img/boneco/celular.webp",
   descontraido: "/img/boneco/descontraido.webp",
+  foto: "/img/boneco/plongee.webp",
+  rasteiro: "/img/boneco/rasteiro.webp",
+  agachado: "/img/boneco/agachado.webp",
+  tela: "/img/boneco/b-tela.webp",
+  susto: "/img/boneco/b-susto.webp",
+  mirando: "/img/boneco/b-mirando.webp",
+  clique: "/img/boneco/b-clique.webp",
+  squash: "/img/boneco/b-squash.webp",
+  tropeco: "/img/boneco/b-tropeco.webp",
+  espiando: "/img/boneco/b-espiando.webp",
+  facepalm: "/img/boneco/b-facepalm.webp",
 } as const;
 type Pose = keyof typeof POSES;
-const FALAS = ["oi!", "me contrata?", "tô andando de ansiedade", "já viu o Playground?", "ok, pode clicar de novo"];
+
+/* cutucadas, nesta ordem; depois da quarta ele repete a última */
+const CUTUCADAS = ["me contrata", "meu Deus, você faz cosquinha", "dá like no moço aqui de cima, por favor", "ok, pode parar de cutucar agora"];
+
+/* cenas que acontecem sozinhas enquanto ele anda */
+type Passo = { pose: Pose; fala?: string; ms: number; flash?: boolean };
+const CENAS: Record<string, Passo[]> = {
+  susto: [
+    { pose: "susto", fala: "meu Deus, que pessoa bonita", ms: 1500 },
+    { pose: "mirando", fala: "pera, deixa eu tirar uma foto", ms: 1300 },
+    { pose: "clique", fala: "clic!", ms: 1000, flash: true },
+  ],
+  tropeco: [
+    { pose: "tropeco", fala: "opa", ms: 900 },
+    { pose: "facepalm", fala: "ninguém viu isso, tá?", ms: 2000 },
+  ],
+  espiando: [{ pose: "espiando", fala: "só vendo se tem vaga aberta aí", ms: 2600 }],
+  wifi: [{ pose: "rasteiro", fala: "procurando sinal de Wi-Fi", ms: 2600 }],
+  cliente: [{ pose: "tela", fala: "o cliente pediu pra aumentar a logo", ms: 2800 }],
+  briefing: [{ pose: "agachado", fala: "achei um briefing no chão", ms: 2400 }],
+};
+const SORTEIO = ["correr", "susto", "tropeco", "espiando", "correr", "wifi", "susto", "cliente", "tropeco", "briefing"];
 
 export const Walker = () => {
   const lane = useRef<HTMLDivElement>(null);
@@ -199,9 +231,56 @@ export const Walker = () => {
   const [pose, setPose] = useState<Pose>("andando");
   const [say, setSay] = useState<string | null>(null);
   const [jump, setJump] = useState(0);
+  const [encostado, setEncostado] = useState(0);
+  const [flash, setFlash] = useState(0);
   const pos = useRef({ x: 0, dir: 1, corre: 0 });
   const parado = useRef(false);
+  const emCena = useRef(false);
+  const proxima = useRef(performance.now() + 5000);
+  const ultimaParede = useRef(0);
+  const sorteio = useRef(0);
+  const timers = useRef<number[]>([]);
   const dirRef = useRef(1);
+  // fuga: depois da última cutucada ele corre do mouse até o mouse ficar quieto
+  const fugindo = useRef(false);
+  const mouse = useRef({ x: -9999, quando: 0 });
+
+  useEffect(() => {
+    const mexeu = (e: PointerEvent) => {
+      const r = lane.current?.getBoundingClientRect();
+      if (!r) return;
+      mouse.current = { x: e.clientX - r.left, quando: performance.now() };
+    };
+    window.addEventListener("pointermove", mexeu, { passive: true });
+    return () => window.removeEventListener("pointermove", mexeu);
+  }, []);
+
+  const limpar = () => {
+    timers.current.forEach((t) => clearTimeout(t));
+    timers.current = [];
+  };
+  const depois = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
+  const fimDeCena = () => {
+    emCena.current = false;
+    setEncostado(0);
+    setSay(null);
+    setPose("andando");
+    proxima.current = performance.now() + 6000 + Math.random() * 6000;
+  };
+
+  const rodar = (passos: Passo[]) => {
+    emCena.current = true;
+    let t = 0;
+    passos.forEach((p) => {
+      depois(t, () => {
+        setPose(p.pose);
+        setSay(p.fala ?? null);
+        if (p.flash) setFlash((f) => f + 1);
+      });
+      t += p.ms;
+    });
+    depois(t, fimDeCena);
+  };
 
   // carrega todas as poses de uma vez, para a troca não piscar
   useEffect(() => {
@@ -209,6 +288,7 @@ export const Walker = () => {
       const i = new Image();
       i.src = src;
     });
+    return limpar;
   }, []);
 
   useEffect(() => {
@@ -222,20 +302,67 @@ export const Walker = () => {
       const dt = Math.min(48, now - last);
       last = now;
       const w = (lane.current?.clientWidth || 600) - 130;
-      if (!parado.current) {
-        const P = pos.current;
-        // de vez em quando ele dispara correndo por um trecho
-        if (P.corre <= 0 && Math.random() < 0.0016) P.corre = 1400;
-        const correndo = P.corre > 0;
-        if (correndo) P.corre -= dt;
-        P.x += P.dir * dt * (correndo ? 0.2 : 0.07);
-        if (P.x > w) P.dir = -1;
-        if (P.x < 0) P.dir = 1;
-        x.set(P.x);
-        setPose((p) => (correndo ? "correndo" : p === "correndo" ? "andando" : p));
-        if (P.dir !== dirRef.current) {
-          dirRef.current = P.dir;
-          setDir(P.dir);
+      const P = pos.current;
+      if (fugindo.current) {
+        if (now - mouse.current.quando > 1400) {
+          // o mouse sossegou: volta a andar e zera as cutucadas
+          fugindo.current = false;
+          setJump(0);
+          setSay(null);
+          setPose("andando");
+          proxima.current = now + 6000;
+        } else {
+          const centro = P.x + 65;
+          const longe = Math.abs(mouse.current.x - centro) > 320;
+          let d = mouse.current.x < centro ? 1 : -1;
+          // encurralado na parede: passa por baixo do mouse e foge para o outro lado
+          if ((P.x >= w && d > 0) || (P.x <= 0 && d < 0)) d = -d;
+          P.dir = d;
+          P.x = Math.max(0, Math.min(w, P.x + d * dt * (longe ? 0.12 : 0.34)));
+          x.set(P.x);
+          setPose("correndo");
+          if (P.dir !== dirRef.current) {
+            dirRef.current = P.dir;
+            setDir(P.dir);
+          }
+        }
+      } else if (!parado.current && !emCena.current) {
+        // hora de uma cena
+        if (P.corre <= 0 && now > proxima.current) {
+          const c = SORTEIO[sorteio.current++ % SORTEIO.length];
+          if (c === "correr") {
+            P.corre = 2200;
+            setSay("desculpa, tô correndo de ansiedade");
+            proxima.current = now + 8000 + Math.random() * 5000;
+          } else {
+            rodar(CENAS[c]);
+          }
+        }
+        if (!emCena.current) {
+          const correndo = P.corre > 0;
+          if (correndo) {
+            P.corre -= dt;
+            if (P.corre <= 0) setSay(null);
+          }
+          P.x += P.dir * dt * (correndo ? 0.22 : 0.07);
+          // chegou na parede: às vezes encosta e puxa assunto
+          const bateu = P.x > w || P.x < 0;
+          if (bateu) {
+            P.x = Math.max(0, Math.min(w, P.x));
+            const lado = P.x <= 0 ? -1 : 1;
+            P.dir = -lado;
+            if (!correndo && now - ultimaParede.current > 20000 && Math.random() < 0.6) {
+              ultimaParede.current = now;
+              setEncostado(lado);
+              rodar([{ pose: "descontraido", fala: "ainda bem que você veio", ms: 3000 }]);
+            }
+          }
+          x.set(P.x);
+          setPose((p) => (emCena.current ? p : correndo ? "correndo" : "andando"));
+          if (P.dir !== dirRef.current) {
+            dirRef.current = P.dir;
+            setDir(P.dir);
+          }
         }
       }
       raf = requestAnimationFrame(tick);
@@ -245,46 +372,92 @@ export const Walker = () => {
   }, [x]);
 
   const andando = pose === "andando" || pose === "correndo";
+  const espelha = andando ? dir : 1;
+  // perto da borda, o balão encosta para dentro e não sai da tela
+  const limite = (lane.current?.clientWidth || 600) - 130;
+  const borda = encostado || (pos.current.x < 60 ? -1 : pos.current.x > limite - 60 ? 1 : 0);
 
   return (
     <div ref={lane} className="relative h-48 md:h-52 border-b" style={{ borderColor: "var(--bone)" }}>
+      {/* flash da foto */}
+      <AnimatePresence>
+        {flash > 0 && (
+          <motion.span
+            key={flash}
+            aria-hidden
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "var(--bone)" }}
+            initial={{ opacity: 0.55 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+          />
+        )}
+      </AnimatePresence>
       <motion.button
         type="button"
-        aria-label="Mascote do Caio, o bonequinho do sinal de diferente"
+        aria-label="Mascote do Caio, o bonequinho do sinal de diferente. Cutuca ele."
         data-cursor="cutuca"
-        className="absolute bottom-0 w-[120px] md:w-[130px] h-[150px] md:h-[170px]"
+        className="absolute bottom-0 w-[120px] md:w-[130px] h-[150px] md:h-[170px] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--pen)]"
         style={{ x }}
         onPointerEnter={() => {
+          if (fugindo.current) return;
+          limpar();
+          emCena.current = false;
+          setEncostado(0);
           parado.current = true;
           setPose("shaka");
-          setSay("oi!");
+          setSay(jump === 0 ? "oi!" : null);
         }}
         onPointerLeave={() => {
           parado.current = false;
-          setPose("andando");
-          setSay(null);
+          if (fugindo.current) return;
+          // tirou o mouse: as cutucadas recomeçam do zero
+          setJump(0);
+          fimDeCena();
         }}
         onClick={() => {
-          setJump((j) => j + 1);
-          setPose("pulo");
-          setSay(FALAS[(jump + 1) % FALAS.length]);
-          window.setTimeout(() => setPose(parado.current ? "celular" : "andando"), 700);
+          if (fugindo.current) return;
+          const n = jump + 1;
+          setJump(n);
+          const POSE_CUTUCADA: Pose[] = ["pulo", "squash", "susto", "facepalm"];
+          setPose(POSE_CUTUCADA[Math.min(n, 4) - 1]);
+          setSay(CUTUCADAS[Math.min(n, CUTUCADAS.length) - 1]);
+          if (n < 4) {
+            window.setTimeout(() => {
+              if (parado.current) setPose("shaka");
+            }, 900);
+          } else {
+            // última cutucada: põe a mão na cara e sai correndo do mouse
+            window.setTimeout(() => {
+              mouse.current.quando = performance.now();
+              parado.current = false;
+              fugindo.current = true;
+            }, 700);
+          }
         }}
       >
-        <AnimatePresence>
-          {say && (
-            <motion.span
-              key={say}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.85rem] font-medium px-2.5 py-1"
-              style={{ background: "var(--bone)", color: "var(--ink)" }}
-            >
-              {say}
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <span
+          className={`absolute flex pointer-events-none ${
+            borda > 0 ? "right-0 justify-end" : borda < 0 ? "left-0 justify-start" : "left-1/2 -translate-x-1/2 justify-center"
+          }`}
+          style={{ bottom: pose === "pulo" ? "calc(100% + 52px)" : pose === "rasteiro" ? "62%" : "calc(100% + 6px)" }}
+        >
+          <AnimatePresence mode="wait">
+            {say && (
+              <motion.span
+                key={say}
+                initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                transition={{ duration: 0.18 }}
+                className="balao block w-max max-w-[230px] text-center text-[0.85rem] leading-snug font-medium px-2.5 py-1"
+                style={{ background: "var(--bone)", color: "var(--ink)" }}
+              >
+                {say}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
         {/* sombra no chão */}
         <span aria-hidden className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[70%] h-2 rounded-[50%]" style={{ background: "rgba(0,0,0,0.6)", filter: "blur(3px)" }} />
         <motion.img
@@ -292,22 +465,30 @@ export const Walker = () => {
           src={POSES[pose]}
           alt=""
           draggable={false}
-          className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-none select-none pointer-events-none"
-          style={{ scaleX: pose === "andando" || pose === "correndo" ? dir : 1, originY: 1 }}
+          className={`absolute inset-x-0 bottom-0 mx-auto w-auto max-w-none select-none pointer-events-none ${pose === "rasteiro" ? "h-[58%]" : pose === "tropeco" ? "h-[82%]" : "h-full"}`}
+          style={{ scaleX: encostado ? -encostado : espelha, originY: 1 }}
           initial={pose === "pulo" ? { y: 0 } : false}
           animate={
             pose === "pulo"
               ? { y: [0, -46, 0], scaleY: [0.9, 1.06, 0.94, 1] }
-              : andando
-                ? { y: [0, -5, 0], rotate: pose === "correndo" ? [3, 6, 3] : [-2, 2, -2] }
-                : { y: 0, rotate: 0 }
+              : pose === "squash"
+                ? { y: 0, scaleY: [1, 0.78, 1.12, 0.94, 1], rotate: [0, -4, 4, -2, 0] }
+                : pose === "tropeco"
+                  ? { y: [0, -18, 6], rotate: [0, -10, -16] }
+                  : andando
+                ? { y: [0, -5, 0], rotate: pose === "correndo" ? [3 * dir, 6 * dir, 3 * dir] : [-2, 2, -2] }
+                : encostado
+                  ? { y: 0, rotate: 7 * encostado }
+                  : pose === "foto"
+                    ? { y: [0, -3, 0], rotate: 0 }
+                    : { y: 0, rotate: 0 }
           }
           transition={
-            pose === "pulo"
+            pose === "pulo" || pose === "squash" || pose === "tropeco"
               ? { duration: 0.6, ease: "easeOut" }
               : andando
-                ? { duration: pose === "correndo" ? 0.26 : 0.5, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.2 }
+                ? { duration: pose === "correndo" ? 0.24 : 0.5, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 0.35 }
           }
         />
       </motion.button>
@@ -321,7 +502,7 @@ const Contato = () => (
       <div>
         <h2 className="font-tank uppercase leading-[0.84] text-[clamp(3.6rem,10vw,9rem)]">Vamos dar match?</h2>
         <p className="mt-5 text-[1.1rem] leading-relaxed max-w-[40ch]" style={{ color: "rgba(243,239,230,0.78)" }}>
-          Aperta o coração. Se preferir o caminho chato, os contatos estão aqui embaixo também.
+          Aperta o coração pra SIM e o X pra NOPE. Se preferir o caminho chato, os contatos estão aqui embaixo também.
         </p>
       </div>
       <Match />
