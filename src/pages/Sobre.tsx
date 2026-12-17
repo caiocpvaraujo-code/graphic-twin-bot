@@ -38,6 +38,15 @@ const TRECHOS: { texto: React.ReactNode; imgs: string[]; nota: string }[] = [
   {
     texto: (
       <>
+        Estudo redação publicitária na <b>Redhook School</b>. Hoje faço parte da <b>Redhook Creative Community (RCC)</b> e sou mentorado por{" "}<a href="https://www.linkedin.com/in/jwresende/" target="_blank" rel="noreferrer" data-cursor="linkedin" className="font-bold underline decoration-[var(--pen)] decoration-2 underline-offset-4">João Resende</a>, redator e diretor de criação com passagens por WMcCann, Artplan, F/Nazca e DPZ.
+      </>
+    ),
+    imgs: ["/img/redhook/redhook-card.webp"],
+    nota: "minha escola de redação",
+  },
+  {
+    texto: (
+      <>
         Produzo audiovisual <b>desde 2016</b>. Comecei fazendo conteúdo curto no celular e nunca parei. Como voluntário no Jovens Líderes pela Paz, fiz criação e mídia em um projeto que <b>venceu o Prêmio LED, da TV Globo</b>.
       </>
     ),

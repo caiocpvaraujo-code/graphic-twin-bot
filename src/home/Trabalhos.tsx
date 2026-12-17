@@ -103,11 +103,46 @@ export const Trabalhos = () => {
   const [open, setOpen] = useState<string | null>(MAIN[0]?.slug ?? null);
   return (
     <section id="trabalhos" className="relative z-[2] px-5 md:px-12 pt-24 md:pt-36 pb-16 scroll-mt-16">
-      <header className="mb-10 md:mb-14 max-w-[1100px]">
-        <h2 className="font-tank uppercase leading-[0.86] text-[clamp(3.4rem,9vw,8rem)]">Eu amo criar.</h2>
-        <p className="mt-3 italic text-[clamp(1.2rem,2.4vw,1.9rem)]" style={{ color: "var(--pen)" }}>
-          Mas o que me tira da cama é resolver problema.
-        </p>
+      <header className="relative mb-10 md:mb-14">
+        <div className="max-w-[1100px]">
+          <h2 className="font-tank uppercase leading-[0.86] text-[clamp(3.4rem,9vw,8rem)]">Eu amo criar.</h2>
+          <p className="mt-3 italic text-[clamp(1.2rem,2.4vw,1.9rem)]" style={{ color: "var(--pen)" }}>
+            Mas o que me tira da cama é resolver problema.
+          </p>
+        </div>
+        {/* bilhete torto na margem: a escola e o mentor */}
+        <div className="mt-8 lg:mt-0 lg:absolute lg:right-[8%] lg:top-1/2 lg:-translate-y-1/2 w-fit">
+        <motion.div
+          initial={{ opacity: 0, rotate: 0, y: 20 }}
+          whileInView={{ opacity: 1, rotate: 6, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="relative px-4 py-3.5 md:px-5 md:py-4" style={{ border: "1.5px solid var(--pen)" }}>
+            <p className="italic text-[0.8rem] md:text-[0.88rem]" style={{ color: "var(--pen)" }}>
+              aluno de redação da
+            </p>
+            <img src="/img/redhook/redhook-branca.webp" alt="Redhook" className="mt-1.5 h-[20px] md:h-[24px] w-auto" />
+            <p className="mt-2 text-[0.8rem] md:text-[0.88rem]" style={{ color: "rgba(243,239,230,0.8)" }}>
+              <span className="italic" style={{ color: "var(--pen)" }}>mentorado por </span>
+              <a
+                href="https://www.linkedin.com/in/jwresende/"
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="linkedin"
+                className="font-medium underline decoration-[var(--pen)] decoration-2 underline-offset-4"
+                style={{ color: "var(--bone)" }}
+              >
+                João Resende
+              </a>
+            </p>
+            {/* risco de caneta grifando a escola */}
+            <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute left-4 md:left-5 top-[57%] w-[70%] h-2.5 overflow-visible pointer-events-none" fill="none" aria-hidden>
+              <path d="M2 12 C 50 4, 120 16, 198 6" stroke="var(--pen)" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </div>
+        </motion.div>
+        </div>
       </header>
       <ul onPointerLeave={() => hoverable() && setOpen(null)} className="border-b" style={{ borderColor: "var(--line)" }}>
         {MAIN.map((c) => (

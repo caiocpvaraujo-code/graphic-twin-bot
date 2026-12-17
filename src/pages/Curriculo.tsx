@@ -51,6 +51,12 @@ const TareaLogo = () => (
   </div>
 );
 
+const RedhookLogo = () => (
+  <div className="w-[72px] h-[72px] flex-shrink-0 flex items-center justify-center bg-[#0d0b09]">
+    <img src="/img/redhook/redhook-simbolo.webp" alt="Redhook" className="w-[60px] h-auto object-contain" />
+  </div>
+);
+
 const UnbLogo = () => (
   <div className="w-[72px] h-[72px] flex-shrink-0 overflow-hidden">
     <img src={logoUnb} alt="UnB Logo" className="w-full h-full object-contain" />
@@ -137,6 +143,22 @@ const education = [
       "Centro de Excelência em Comunicação. Coordenação de cobertura audiovisual de eventos, produção de curta-metragem, pesquisa em comunicação estratégica.",
   },
   {
+    org: "Redhook School",
+    orgShort: "Redhook",
+    logo: <RedhookLogo />,
+    course: "Redação Publicitária · Redhook Creative Community (RCC)",
+    period: "2026",
+    detail: (
+      <>
+        Aluno de redação publicitária. Na RCC, turma E5/26, sou mentorado por{" "}
+        <a href="https://www.linkedin.com/in/jwresende/" target="_blank" rel="noreferrer" className="underline decoration-[var(--pen)] underline-offset-4">
+          João Resende
+        </a>
+        , redator e diretor de criação com passagens por WMcCann, Artplan, F/Nazca e DPZ.
+      </>
+    ),
+  },
+  {
     org: "Colégio Militar de Brasília",
     orgShort: "CMB",
     logo: null,
@@ -167,7 +189,6 @@ const sideWork = [
 const certs = [
   { name: "Marketing Digital", by: "Universidade de Chicago" },
   { name: "Inteligência Artificial na Publicidade", by: "Ide.IA, com Rapha Borges (CCO da WMcCann)" },
-  { name: "Redação Publicitária, curso livre", by: "Redhook School" },
   { name: "Publicidade nas Redes Sociais", by: "Digitallent Group" },
   { name: "Storymaker", by: "Laura Christine" },
   { name: "Yellow Belt", by: "Lean Six Sigma" },
