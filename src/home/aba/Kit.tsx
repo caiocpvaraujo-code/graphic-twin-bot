@@ -497,7 +497,7 @@ export const Rodape = () => {
 };
 
 /* ─── vídeos: prévia muda no hover, clique abre o filme com som ─── */
-export type Filme = { key: string; kind?: string; title: string; subtitle?: string; src: string; poster: string; what?: string };
+export type Filme = { key: string; kind?: string; title: string; subtitle?: string; src: string; poster: string; what?: string; rotuloWhat?: string };
 
 const Rolo = ({ f, i, onOpen, formato }: { f: Filme; i: number; onOpen: () => void; formato: string }) => {
   const ref = useRef<HTMLVideoElement>(null);
@@ -582,7 +582,7 @@ const Cinema = ({ f, onClose }: { f: Filme; onClose: () => void }) => {
           {f.what && (
             <>
               <p className="mt-8 text-[0.95rem] font-medium flex items-center gap-3">
-                <span className="inline-block w-6 h-[3px]" style={{ background: "var(--pen)" }} />o que eu fiz
+                <span className="inline-block w-6 h-[3px]" style={{ background: "var(--pen)" }} />{f.rotuloWhat ?? "o que eu fiz"}
               </p>
               <p className="mt-3 text-[1rem] leading-[1.7]" style={{ color: "rgba(243,239,230,0.82)" }}>{f.what}</p>
             </>

@@ -173,3 +173,35 @@ export const DPP_VIDEOS = [
   subtitle: "Treinamento da equipe de vendas, Brasília.",
   what: "Antes do evento montei o mapa da sala com os cinco pontos de câmera, o roteiro de cada story e as perguntas dos depoimentos. No dia, gravei no celular e editei com texto na tela no padrão do perfil: título curto em caixa alta e a frase dita em caixa branca.",
 }));
+
+/* ─── Amostras em inglês (spec, fontes em Creative Commons Attribution) ─── */
+export const EN_VIDEOS = [
+  {
+    key: "en-freedman",
+    title: "Smart founders",
+    src: "/videos/en-freedman-smart-founders.mp4",
+    poster: "/videos/poster-en-freedman-smart-founders.jpg",
+    subtitle: "How I Invest Podcast, with Jason Freedman.",
+    what: "I opened on the claim that flips what founders believe about themselves, so the twist lands before the viewer can scroll. Then the list he gives (Google, Tesla, SpaceX, OpenAI) carries the middle, and the cut ends on his answer, grit. Vertical reframe that follows the speaker, including the reaction shot of the host.",
+  },
+  {
+    key: "en-altman",
+    title: "Terrible ideas",
+    src: "/videos/en-altman-terrible-ideas.mp4",
+    poster: "/videos/poster-en-altman-terrible-ideas.jpg",
+    subtitle: "How to Start a Startup, lecture 1, with Sam Altman.",
+    what: "A 45 minute lecture filmed wide, with one speaker reading from paper. I cut the 34 seconds where he describes Google, Facebook and Airbnb as ideas nobody wanted, and named them in the hook because he never says the names out loud.",
+  },
+  {
+    key: "en-felix",
+    title: "Regret",
+    src: "/videos/en-felix-regret.mp4",
+    poster: "/videos/poster-en-felix-regret.jpg",
+    subtitle: "Bogleheads, with Ben Felix.",
+    what: "An hour about investing, and the part that travels outside the finance audience is about regret. I started the cut on the research finding and stopped right after the line about missed chances getting heavier with time.",
+  },
+].map((v) => ({
+  ...v,
+  kind: "Short",
+  rotuloWhat: "what I did",
+}));
