@@ -3,6 +3,12 @@ import { EN_VIDEOS } from "@/data/pecas";
 import { CONTATOS } from "@/home/Contato";
 
 /* Página em inglês para cliente de fora: cortes verticais de entrevista longa. */
+const THUMBS = [
+  { src: "/thumbs/cal.jpg", alt: "Thumbnail: Cal Newport beside the words Do fewer things", nota: "Cal Newport · one idea, three words" },
+  { src: "/thumbs/felix.jpg", alt: "Thumbnail: Ben Felix with a rising curve and the words Regret compounds", nota: "Ben Felix · the curve is the argument" },
+  { src: "/thumbs/altman.jpg", alt: "Thumbnail: The best ideas look Terrible, stamped in red", nota: "Sam Altman · no face, just the claim" },
+];
+
 const FONTES = [
   {
     corte: "Smart founders",
@@ -17,6 +23,13 @@ const FONTES = [
     canal: "YC Root Access",
     trecho: "8:18 to 8:52",
     href: "https://www.youtube.com/watch?v=CBYhVcO4WgI",
+  },
+  {
+    corte: "Do fewer things",
+    titulo: "The Art of Slow Productivity | Cal Newport | Art of Charm",
+    canal: "Art of Charm",
+    trecho: "33:04 to 33:50",
+    href: "https://www.youtube.com/watch?v=znUrz5SipM0",
   },
   {
     corte: "Regret",
@@ -43,11 +56,29 @@ const Edicao = () => (
       <Filmes filmes={EN_VIDEOS} />
     </Projeto>
 
+    <Projeto
+      id="thumbnails"
+      nome="Thumbnails"
+      nota="the title is the hook, the picture proves it."
+      meta="Spec samples · 1280×720"
+      quando="Brasília, Dec 2026"
+      tags={["Concept", "Cutout", "Type", "Readable at 320px"]}
+    >
+      <ul className="grid md:grid-cols-2 gap-6 md:gap-8">
+        {THUMBS.map((t, i) => (
+          <li key={t.src} className={i === 0 ? "md:col-span-2" : ""}>
+            <img src={t.src} alt={t.alt} loading="lazy" width={1280} height={720} className="w-full h-auto block" />
+            <p className="mt-2 text-[0.95rem] italic" style={{ color: "var(--ash)" }}>{t.nota}</p>
+          </li>
+        ))}
+      </ul>
+    </Projeto>
+
     <section className="relative px-5 md:px-12 py-16 md:py-24 border-t" style={{ borderColor: "var(--line)" }}>
       <h2 className="font-tank uppercase leading-[0.9] text-[clamp(2.2rem,5vw,4rem)]">Sources</h2>
       <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.6]" style={{ color: "var(--ash)" }}>
         These are spec edits, made to show how I work. Each source video is published under a Creative Commons Attribution
-        license (CC BY). I changed them by trimming, reframing to 9:16 and adding captions and an opening line. None of the
+        license (CC BY). I changed them by trimming, reframing to 9:16 and adding captions and an opening line; the thumbnails use single frames from the same videos. None of the
         speakers or channels endorse this portfolio.
       </p>
       <ul className="mt-10 grid gap-6 max-w-[860px]">
