@@ -5,6 +5,13 @@ import { CONTATOS } from "@/home/Contato";
 /* Página em inglês para cliente de fora: cortes verticais de entrevista longa. */
 const CONCEITOS = [
   {
+    src: "/thumbs/sweetfish-podcast-cost.jpg",
+    alt: "One podcast microphone with two price tags hanging from it: $300 and $30K.",
+    video: "How Much Does a Video Podcast Cost?",
+    canal: "Sweet Fish Media",
+    nota: "One microphone, two price tags. Two numbers are all the text it needs, so it still reads at phone size.",
+  },
+  {
     src: "/thumbs/stef747-long-haul.jpg",
     alt: "Airliner seen from above, stopped at the start of a long dotted route. Label: Lands here. Built for 14,000 km.",
     video: "The Long-Haul Aircraft that lands after 2 hours",
@@ -89,8 +96,8 @@ const Edicao = () => (
       tags={["Concept", "Illustration", "A/B option"]}
     >
       <ul className="grid md:grid-cols-2 gap-6 md:gap-8">
-        {CONCEITOS.map((t, i) => (
-          <li key={t.src} className={i === 0 ? "md:col-span-2" : ""}>
+        {CONCEITOS.map((t) => (
+          <li key={t.src}>
             <img src={t.src} alt={t.alt} loading="lazy" width={1280} height={720} className="w-full h-auto block" />
             <p className="mt-3 text-[1rem]">For "{t.video}", {t.canal}</p>
             <p className="mt-1 text-[0.95rem] italic" style={{ color: "var(--ash)" }}>{t.nota}</p>
